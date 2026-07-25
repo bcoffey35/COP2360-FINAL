@@ -1,31 +1,39 @@
-// Member 3 will replace this with the real implementation including proper base(...) constructor chaining and the payroll method.
- 
 using System;
- 
+
 namespace ContractorApp
 {
     public class Subcontractor : Contractor
     {
-        public int Shift { get; set; }             // 1 = Day, 2 = Night
+        public int Shift { get; set; }          // 1 = Day, 2 = Night
         public double HourlyPayRate { get; set; }
- 
-        public Subcontractor() : base() { }
- 
-        public Subcontractor(string name, string number, string startDate, int shift, double payRate)
+
+        public Subcontractor() : base()
+        {
+        }
+
+        public Subcontractor(
+            string name,
+            string number,
+            string startDate,
+            int shift,
+            double hourlyPayRate)
             : base(name, number, startDate)
         {
             Shift = shift;
-            HourlyPayRate = payRate;
+            HourlyPayRate = hourlyPayRate;
         }
- 
-        // Placeholder payroll method - Member 3 will implement the real 3% night shift differential logic here.
+
         public float CalculatePay(double hoursWorked)
         {
-            double pay = hoursWorked * HourlyPayRate;
+            double totalPay = hoursWorked * HourlyPayRate;
+
+            // Night-shift workers receive 3% additional pay.
             if (Shift == 2)
-                pay *= 1.03;
- 
-            return (float)pay;
+            {
+                totalPay *= 1.03;
+            }
+
+            return (float)totalPay;
         }
     }
 }

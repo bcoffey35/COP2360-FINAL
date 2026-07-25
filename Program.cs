@@ -91,5 +91,25 @@ namespace ContractorApp
             }
             Console.WriteLine();
         }
-    }
+    static bool TryParseShift(string input, out int shift)
+{
+    return int.TryParse(input, out shift) &&
+           (shift == 1 || shift == 2);
 }
+
+static bool TryParseHourlyPay(string input, out double payRate)
+{
+    return double.TryParse(input, out payRate) &&
+           payRate > 0;
+}
+
+static bool TryParseStartDate(string input, out DateTime startDate)
+{
+    return DateTime.TryParse(input, out startDate);
+}
+
+static bool TryParseContractorNumber(string input)
+{
+    return !string.IsNullOrWhiteSpace(input);
+}
+
